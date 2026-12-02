@@ -225,12 +225,41 @@ footer{margin-top:auto;padding-top:8px;text-align:center;font-size:12.5px;color:
 
 <!-- 1 WARMER -->
 <section class="slide">
-  <h2 class="stitle">🔥 Warmer — Find Someone Who…</h2>
-  <div class="scoreBar">
-    <span class="instr" style="margin:0">Tap a card, then walk around and ASK your classmates. Find a friend? Tap <b>“Found!”</b> for +10 points.</span>
-    <span class="scoreChip">⭐ Class score: <span id="warmScore">0</span></span>
+  <h2 class="stitle">🖼️ Warmer — Look &amp; Describe!</h2>
+  <p class="instr">Look at this bedroom. Work in pairs — say as many sentences as you can! Use: <b>There is… / There are… / on / under / next to…</b></p>
+  <style>
+.wqGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.wqCard{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:14px}
+.wqQ{font-weight:700;margin-bottom:8px}
+.wqA{display:none;margin-top:8px;font-weight:800;color:#0d9488}
+.leadIn{margin-top:14px;font-weight:800;color:#3730a3;text-align:center;font-size:1.25rem}
+.planBox{background:#eef2ff;border-radius:14px;padding:14px 18px;font-weight:600;margin-bottom:12px}
+.slotStrip{display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.slot{width:120px;height:120px;border:3px dashed #a5b4fc;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#a5b4fc;font-size:1.3rem;overflow:hidden;background:#fff}
+.slot img{width:100%;height:100%;object-fit:cover}
+.tray{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tile{width:132px;cursor:pointer;text-align:center}
+.tile img{width:132px;height:104px;object-fit:cover;border-radius:12px;border:3px solid #e2e8f0;display:block}
+.tile .cap{font-weight:700;margin-top:4px}
+.tile.used{opacity:.25;pointer-events:none}
+.tile.shake{animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.wqMsg{text-align:center;font-weight:800;margin-top:10px;min-height:1.4em}
+.descImg{width:100%;border-radius:16px;display:block}
+.modelCard{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.modelCard .starter{font-weight:700}
+</style>
+
+  <div class="twoCol">
+    <div class="col"><img class="descImg" src="img/bedroom.jpg" alt="A cosy bedroom"></div>
+    <div class="col">
+      <div class="modelCard"><div class="starter">🗣 There is a … on the bed.</div><button class="btn ghost small" onclick="wToggle(this)">👀 See answer</button><div class="wqA">There is a teddy bear on the bed.</div></div>
+      <div class="modelCard"><div class="starter">🗣 There is a … on the desk.</div><button class="btn ghost small" onclick="wToggle(this)">👀 See answer</button><div class="wqA">There is a lamp on the desk.</div></div>
+      <div class="modelCard"><div class="starter">🗣 There are … on the bookshelf.</div><button class="btn ghost small" onclick="wToggle(this)">👀 See answer</button><div class="wqA">There are many books on the bookshelf.</div></div>
+      <div class="modelCard"><div class="starter">🗣 The curtains are …</div><button class="btn ghost small" onclick="wToggle(this)">👀 See answer</button><div class="wqA">The curtains are blue — and the window is big.</div></div>
+    </div>
   </div>
-  <div class="warmGrid" id="warmGrid"></div>
+  <p class="leadIn">🎯 Today we talk about houses, rooms and furniture!</p>
   <footer>✍️ Created by Mrs. Thanh Giang — Giáo viên tiếng Anh, Trường THPT Chuyên Thoại Ngọc Hầu, tỉnh An Giang</footer>
 </section>
 
@@ -568,35 +597,14 @@ function stopAllAudio(){
 function playNamed(id){ var a=document.getElementById(id); stopAllAudio(); a.play(); }
 function stopNamed(id){ var a=document.getElementById(id); a.pause(); a.currentTime=0; }
 
-/* ============ WARMER ============ */
-var warmData = [
-  {emo:"🏠", txt:"Find someone who lives in a house with a garden", ask:"Ask: “Do you live in a house with a garden?”"},
-  {emo:"🛋️", txt:"Find someone who has a sofa in the living room", ask:"Ask: “Is there a sofa in your living room?”"},
-  {emo:"🛏️", txt:"Find someone whose bed is next to a window", ask:"Ask: “Is your bed next to a window?”"},
-  {emo:"🍳", txt:"Find someone who helps cook in the kitchen", ask:"Ask: “Do you help cook in the kitchen?”"},
-  {emo:"🚿", txt:"Find someone who takes a shower in the morning", ask:"Ask: “Do you take a shower in the morning?”"},
-  {emo:"🖼️", txt:"Find someone who has a picture in their bedroom", ask:"Ask: “Is there a picture in your bedroom?”"}
-];
-var warmScore = 0;
-var warmGrid = document.getElementById('warmGrid');
-warmData.forEach(function(w,i){
-  var card = document.createElement('div'); card.className='warmCard';
-  card.innerHTML = '<div class="warmInner">'+
-    '<div class="warmFace warmFront"><div class="emo">'+w.emo+'</div><div class="txt">'+w.txt+'</div><div class="mq">🗣 '+w.ask+'</div><div class="tap">Tap to flip 👆</div></div>'+
-    '<div class="warmFace warmBack"><div class="ask">'+w.ask+'</div><div class="found"><button class="btn teal small" data-warm="'+i+'">✔ Found! +10</button></div></div></div>';
-  card.addEventListener('click', function(ev){
-    if(ev.target && ev.target.hasAttribute('data-warm')) return;
-    card.classList.toggle('flipped');
-  });
-  warmGrid.appendChild(card);
-});
-warmGrid.addEventListener('click', function(ev){
-  var b = ev.target.closest ? ev.target.closest('[data-warm]') : null;
-  if(!b) return;
-  if(b.disabled) return;
-  b.disabled = true; b.textContent = '⭐ Found!';
-  warmScore += 10; document.getElementById('warmScore').textContent = warmScore;
-});
+/* ============ WARMER (varied) ============ */
+function wToggle(btn){
+  var a = btn.parentElement.querySelector('.wqA');
+  var show = a.style.display !== 'block';
+  a.style.display = show ? 'block' : 'none';
+  btn.textContent = show ? '🙈 Hide' : '👀 See answer';
+  setTimeout(updScrollBtn, 60);
+}
 
 /* ============ FLASHCARDS ============ */
 var FC = [
